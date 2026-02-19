@@ -16,10 +16,6 @@ Core database initialization lifecycle.
 A database is a container that stores all related tables, data, and
 objects for an application.
 
-**Explanation:**\
-It is the first step in backend setup. Each application typically has
-its own database to ensure proper isolation and organization of data.
-
 **SQL Example:**
 
 ``` sql
@@ -34,36 +30,7 @@ CREATE DATABASE moviedb;
 
 ------------------------------------------------------------------------
 
-### Database Structure Planning (Movie Database Structure)
-
-**Definition:**\
-Database structure planning involves identifying entities and organizing
-them into separate tables with relationships.
-
-**Explanation:**\
-Instead of storing everything in one table, data is split logically.
-This improves scalability, performance, and maintainability.
-
-Example structure:
-
-    moviedb
-    │
-    ├── actors
-    ├── directors
-    ├── movies
-    ├── movies_revenues
-    ├── movies_actors
-
-------------------------------------------------------------------------
-
 ### Creating Sample Database "mydata"
-
-**Definition:**\
-A sample database is used for development and testing purposes.
-
-**Explanation:**\
-It allows engineers to test schema and queries without affecting
-production data.
 
 **SQL Example:**
 
@@ -80,44 +47,11 @@ CREATE DATABASE mydata;
 
 ------------------------------------------------------------------------
 
-### Install Sample Data
-
-**Definition:**\
-Installing sample data means inserting example records into tables.
-
-**Explanation:**\
-This helps test queries and relationships.
-
-**SQL Example:**
-
-``` sql
-INSERT INTO actors (id, name, country)
-VALUES (1, 'Tom Hanks', 'USA');
-```
-
-**Table Visualization:**
-
-actors
-
-  id   name        country
-  ---- ----------- ---------
-  1    Tom Hanks   USA
-
-------------------------------------------------------------------------
-
 # 1.2 Table Creation and Structure
 
-Foundation of relational database modeling.
-
 ------------------------------------------------------------------------
 
-### Create Tables (Creating actors table)
-
-**Definition:**\
-A table stores structured data in rows and columns.
-
-**Explanation:**\
-Each table represents one entity like actors or movies.
+### Creating actors table
 
 **SQL Example:**
 
@@ -125,26 +59,20 @@ Each table represents one entity like actors or movies.
 CREATE TABLE actors (
     id SERIAL PRIMARY KEY,
     name TEXT,
-    country TEXT
+    country TEXT,
+    age INT
 );
 ```
 
 **Visualization:**
 
-actors
-
-  id   name        country
-  ---- ----------- ---------
-  1    Brad Pitt   USA
+  id   name        country   age
+  ---- ----------- --------- -----
+  1    Brad Pitt   USA       58
 
 ------------------------------------------------------------------------
 
 ### Creating directors table
-
-**Definition:**\
-Stores director information.
-
-**SQL Example:**
 
 ``` sql
 CREATE TABLE directors (
@@ -155,8 +83,6 @@ CREATE TABLE directors (
 
 **Visualization:**
 
-directors
-
   id   name
   ---- -------------------
   1    Christopher Nolan
@@ -164,14 +90,6 @@ directors
 ------------------------------------------------------------------------
 
 ### Creating movies table with foreign key
-
-**Definition:**\
-Foreign key connects one table with another.
-
-**Explanation:**\
-Ensures movies reference valid directors.
-
-**SQL Example:**
 
 ``` sql
 CREATE TABLE movies (
@@ -183,8 +101,6 @@ CREATE TABLE movies (
 
 **Visualization:**
 
-movies
-
   id   title       director_id
   ---- ----------- -------------
   1    Inception   1
@@ -192,11 +108,6 @@ movies
 ------------------------------------------------------------------------
 
 ### Creating movies_revenues table
-
-**Definition:**\
-Stores revenue details of movies.
-
-**SQL Example:**
 
 ``` sql
 CREATE TABLE movies_revenues (
@@ -207,20 +118,13 @@ CREATE TABLE movies_revenues (
 
 **Visualization:**
 
-movies_revenues
-
   movie_id   revenue
   ---------- ---------------
   1          829895144\.00
 
 ------------------------------------------------------------------------
 
-### Creating Junction Tables
-
-**Definition:**\
-Junction table connects two tables in many-to-many relationship.
-
-**SQL Example:**
+### Creating junction table
 
 ``` sql
 CREATE TABLE movies_actors (
@@ -231,36 +135,27 @@ CREATE TABLE movies_actors (
 
 **Visualization:**
 
-movies_actors
-
   movie_id   actor_id
   ---------- ----------
   1          1
 
 ------------------------------------------------------------------------
 
-### Modify Tables
-
-**Definition:**\
-Modify tables to add or update structure.
-
-**SQL Example:**
+### Modify table
 
 ``` sql
-ALTER TABLE actors ADD COLUMN age INT;
+ALTER TABLE actors ADD COLUMN height NUMERIC(4,2);
 ```
 
 **Visualization:**
 
-actors
-
-  id   name        country   age
-  ---- ----------- --------- -----
-  1    Brad Pitt   USA       58
+  id   name        country   age   height
+  ---- ----------- --------- ----- --------
+  1    Brad Pitt   USA       58    1.80
 
 ------------------------------------------------------------------------
 
-### Rename Column
+### Rename column
 
 ``` sql
 ALTER TABLE actors RENAME COLUMN name TO full_name;
@@ -268,7 +163,7 @@ ALTER TABLE actors RENAME COLUMN name TO full_name;
 
 ------------------------------------------------------------------------
 
-### Change Column Type
+### Change column type
 
 ``` sql
 ALTER TABLE actors ALTER COLUMN age TYPE BIGINT;
@@ -276,41 +171,19 @@ ALTER TABLE actors ALTER COLUMN age TYPE BIGINT;
 
 ------------------------------------------------------------------------
 
-### Delete Tables
-
-**Definition:**\
-Removes table permanently.
-
-**SQL Example:**
+### Delete table
 
 ``` sql
 DROP TABLE movies_revenues;
 ```
 
-**Visualization:**
-
-Before:
-
-    actors
-    directors
-    movies
-    movies_revenues
-
-After:
-
-    actors
-    directors
-    movies
-
 ------------------------------------------------------------------------
 
 # Summary
 
-Database is a container.\
-Tables store structured data.\
-Foreign keys create relationships.\
-Junction tables manage many-to-many relationships.\
-ALTER modifies tables.\
-DROP deletes tables.
-
-This forms the foundation of PostgreSQL backend database design.
+Database → container\
+Table → stores structured data\
+Foreign key → connects tables\
+Junction table → handles many-to-many\
+ALTER → modifies table\
+DROP → deletes table
