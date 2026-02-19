@@ -2,6 +2,55 @@
 
 ------------------------------------------------------------------------
 
+# 1. Database Fundamentals
+
+## 1.1 Database and Schema Creation
+
+Core database initialization lifecycle.
+
+------------------------------------------------------------------------
+
+### Create Database
+
+**Definition:**\
+A database is a container that stores all related tables, data, and
+objects for an application.
+
+**SQL Example:**
+
+``` sql
+CREATE DATABASE moviedb;
+```
+
+**Visualization:**
+
+    PostgreSQL Server
+    │
+    ├── moviedb
+
+------------------------------------------------------------------------
+
+### Creating Sample Database "mydata"
+
+**SQL Example:**
+
+``` sql
+CREATE DATABASE mydata;
+```
+
+**Visualization:**
+
+    PostgreSQL Server
+    │
+    ├── moviedb
+    ├── mydata
+
+------------------------------------------------------------------------
+
+# 1.2 Table Creation and Structure
+
+------------------------------------------------------------------------
+
 **Creating actors table**
 
 This table stores actor information such as id, name, country, and age.
@@ -178,3 +227,5 @@ directors\
 movies
 
 ------------------------------------------------------------------------
+
+DROP → deletes table
