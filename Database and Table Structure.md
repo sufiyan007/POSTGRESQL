@@ -2,188 +2,179 @@
 
 ------------------------------------------------------------------------
 
-# 1. Database Fundamentals
+**Creating actors table**
 
-## 1.1 Database and Schema Creation
+This table stores actor information such as id, name, country, and age.
+Each row represents one actor, and the id uniquely identifies each
+actor. This table acts as the base entity for linking actors with
+movies.
 
-Core database initialization lifecycle.
+SQL:
 
-------------------------------------------------------------------------
+CREATE TABLE actors ( id SERIAL PRIMARY KEY, name TEXT, country TEXT,
+age INT );
 
-### Create Database
+Visualization:
 
-**Definition:**\
-A database is a container that stores all related tables, data, and
-objects for an application.
+  ---- ------------ --------- -----
+  id   name         country   age
 
-**SQL Example:**
-
-``` sql
-CREATE DATABASE moviedb;
-```
-
-**Visualization:**
-
-    PostgreSQL Server
-    │
-    ├── moviedb
+  1    Brad Pitt    USA       58
+  ---- ------------ --------- -----
 
 ------------------------------------------------------------------------
 
-### Creating Sample Database "mydata"
+**Creating directors table**
 
-**SQL Example:**
+This table stores director information. Each movie references a director
+from this table, ensuring proper separation and normalization of data.
 
-``` sql
-CREATE DATABASE mydata;
-```
+SQL:
 
-**Visualization:**
+CREATE TABLE directors ( id SERIAL PRIMARY KEY, name TEXT );
 
-    PostgreSQL Server
-    │
-    ├── moviedb
-    ├── mydata
+Visualization:
 
-------------------------------------------------------------------------
-
-# 1.2 Table Creation and Structure
-
-------------------------------------------------------------------------
-
-### Creating actors table
-
-**SQL Example:**
-
-``` sql
-CREATE TABLE actors (
-    id SERIAL PRIMARY KEY,
-    name TEXT,
-    country TEXT,
-    age INT
-);
-```
-
-**Visualization:**
-
-  id   name        country   age
-  ---- ----------- --------- -----
-  1    Brad Pitt   USA       58
-
-------------------------------------------------------------------------
-
-### Creating directors table
-
-``` sql
-CREATE TABLE directors (
-    id SERIAL PRIMARY KEY,
-    name TEXT
-);
-```
-
-**Visualization:**
-
+  ---- ---------------------
   id   name
-  ---- -------------------
+
   1    Christopher Nolan
+  ---- ---------------------
 
 ------------------------------------------------------------------------
 
-### Creating movies table with foreign key
+**Creating movies table with foreign key**
 
-``` sql
-CREATE TABLE movies (
-    id SERIAL PRIMARY KEY,
-    title TEXT,
-    director_id INT REFERENCES directors(id)
-);
-```
+This table stores movies and connects each movie to a director using a
+foreign key. The foreign key ensures that every movie must reference a
+valid director.
 
-**Visualization:**
+SQL:
 
-  id   title       director_id
+CREATE TABLE movies ( id SERIAL PRIMARY KEY, title TEXT, director_id INT
+REFERENCES directors(id) );
+
+Visualization:
+
   ---- ----------- -------------
+  id   title       director_id
+
   1    Inception   1
+  ---- ----------- -------------
+
+Relationship:
+
+movies.director_id → directors.id
 
 ------------------------------------------------------------------------
 
-### Creating movies_revenues table
+**Creating movies_revenues table**
 
-``` sql
-CREATE TABLE movies_revenues (
-    movie_id INT REFERENCES movies(id),
-    revenue NUMERIC(12,2)
-);
-```
+This table stores revenue data for each movie. Separating revenue
+improves modular design and allows financial data to be managed
+independently.
 
-**Visualization:**
+SQL:
 
-  movie_id   revenue
+CREATE TABLE movies_revenues ( movie_id INT REFERENCES movies(id),
+revenue NUMERIC(12,2) );
+
+Visualization:
+
   ---------- ---------------
+  movie_id   revenue
+
   1          829895144\.00
+  ---------- ---------------
 
 ------------------------------------------------------------------------
 
-### Creating junction table
+**Creating junction tables**
 
-``` sql
-CREATE TABLE movies_actors (
-    movie_id INT REFERENCES movies(id),
-    actor_id INT REFERENCES actors(id)
-);
-```
+A junction table connects movies and actors in a many-to-many
+relationship. This allows multiple actors to be linked to multiple
+movies.
 
-**Visualization:**
+SQL:
 
-  movie_id   actor_id
+CREATE TABLE movies_actors ( movie_id INT REFERENCES movies(id),
+actor_id INT REFERENCES actors(id) );
+
+Visualization:
+
   ---------- ----------
+  movie_id   actor_id
+
   1          1
+  ---------- ----------
+
+This means actor 1 acted in movie 1.
 
 ------------------------------------------------------------------------
 
-### Modify table
+**Create and modify table using pgAdmin**
 
-``` sql
+pgAdmin allows engineers to create and modify tables using a graphical
+interface instead of SQL. This helps in development and debugging by
+providing visual schema management. Engineers can add columns, change
+datatypes, and manage constraints easily.
+
+Example modification:
+
 ALTER TABLE actors ADD COLUMN height NUMERIC(4,2);
-```
 
-**Visualization:**
+Visualization:
 
-  id   name        country   age   height
-  ---- ----------- --------- ----- --------
-  1    Brad Pitt   USA       58    1.80
+  ---- ------------ --------- ----- --------
+  id   name         country   age   height
+
+  1    Brad Pitt    USA       58    1.80
+  ---- ------------ --------- ----- --------
 
 ------------------------------------------------------------------------
 
-### Rename column
+**Rename, delete, change column type**
 
-``` sql
+Tables evolve as business requirements change. Engineers can rename
+columns for clarity, delete unused columns, or change column datatypes
+to support new requirements.
+
+Rename column:
+
 ALTER TABLE actors RENAME COLUMN name TO full_name;
-```
 
-------------------------------------------------------------------------
+Change datatype:
 
-### Change column type
-
-``` sql
 ALTER TABLE actors ALTER COLUMN age TYPE BIGINT;
-```
+
+Delete column:
+
+ALTER TABLE actors DROP COLUMN height;
+
+These operations help maintain flexible and scalable schema design.
 
 ------------------------------------------------------------------------
 
-### Delete table
+**Delete tables**
 
-``` sql
+Deleting a table removes it completely from the database along with all
+stored data. This is typically done when tables are no longer required.
+
+SQL:
+
 DROP TABLE movies_revenues;
-```
+
+Before:
+
+actors\
+directors\
+movies\
+movies_revenues
+
+After:
+
+actors\
+directors\
+movies
 
 ------------------------------------------------------------------------
-
-# Summary
-
-Database → container\
-Table → stores structured data\
-Foreign key → connects tables\
-Junction table → handles many-to-many\
-ALTER → modifies table\
-DROP → deletes table
